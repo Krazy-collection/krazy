@@ -30,7 +30,7 @@ use Krazy::Config;
 use Krazy::Utils;
 
 my ($Prog)    = "validate";
-my ($Version) = "1.11";
+my ($Version) = "1.12";
 
 &parseArgs();
 
@@ -88,7 +88,7 @@ sub processFile()
   my ($in) = @_;
   my ($line, $result);
   my ($cnt) = 0;
-  open(VAL, "$valp --noout --debugent --schema $dtd $in 2>&1 | ")    ## no critic(InputOutput::)
+  open(VAL, "$valp --noout --schema $dtd $in 2>&1 | ")    ## no critic(InputOutput::)
     || print STDERR "Cannot run: xmllint\n";
   while ($line = <VAL>) {
     chomp($line);
