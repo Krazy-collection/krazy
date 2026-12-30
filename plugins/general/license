@@ -70,7 +70,7 @@ sub checkOneFile()
   my ($license) = &checkLicense($f, $htxt);
   $license =~ s/ $//;
 
-  if (&usingKDECheckSet() || &usingQtCheckSet()) {
+  if ((&usingKDECheckSet() || &usingQtCheckSet()) && $htxt !~ m/KDE-Accept/) {
     return (1, $license, "GPL v3+ or v2-only is not compatible with Qt or KDE licensing")
       if ($license =~ m/\bGPL.*(?:v3\+?|v2\))/ && $KDELib);
     return (1, $license, "LGPL v2.0-only is not compatible with Qt or KDE licensing")
