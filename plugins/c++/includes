@@ -324,13 +324,15 @@ if ($KRAZY_CPP_INCLUDE_ORDER eq "true") {
 }
 
 # check for missing include guard (headers only)
-if ($f =~ m/\.h$/ || $f =~ m/\.hxx$/ && $f !~ m+/tests/+) {
-  if ($guard eq "") {
-    $Issues{'GUARD'}{'count'} = 1;
-  }
-  if (&strictArg() eq "all") {
-    if ($sguard =~ m/^_/ || $sguard =~ m/_$/) {
-      $Issues{'UGUARD'}{'count'} = 1;
+if ($f =~ m/\.h$/ || $f =~ m/\.hxx$/) {
+  if ($f !~ m+/tests/+ && $f !~ m/qdocmoduleheader/) {
+    if ($guard eq "") {
+      $Issues{'GUARD'}{'count'} = 1;
+    }
+    if (&strictArg() eq "all") {
+      if ($sguard =~ m/^_/ || $sguard =~ m/_$/) {
+        $Issues{'UGUARD'}{'count'} = 1;
+      }
     }
   }
 }
