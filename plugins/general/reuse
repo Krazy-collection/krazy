@@ -39,7 +39,7 @@ use Krazy::Config;
 use Krazy::Utils;
 
 my ($Prog)    = "reuse";
-my ($Version) = "1.00";
+my ($Version) = "1.01";
 
 my ($ThisYear) = (localtime)[5] + 1900;
 
@@ -124,7 +124,7 @@ foreach my ($line) (@data_lines) {
 
       #check email is specified in angle brackets
       my ($name, $em) = split("<", $line);
-      if (!defined($em) || $em !~ m/>$/ || $em !~ m/(\@| at |\(at\)| \(at\) |#| # | \@ )[[:alnum:]]/i) {
+      if (!defined($em) || $em !~ m/>/ || $em !~ m/(\@| at |\(at\)| \(at\) |#| # | \@ )[[:alnum:]]/i) {
         $ctags .= "missing email address line\#$lcnt ";
         if (&verboseArg()) {
           $line =~ s/^\s+|\s+$//g;
