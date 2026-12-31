@@ -153,7 +153,7 @@ sub findUpConfigure
     }
   }
   return "" if (!-x $f1 && !-x $f2);
-  return return (getcwd(), $f1);
+  return getcwd() . "/" . $f1;
 }
 
 # guessTopOfProject: use various heuristics to find the top-level path of the project from $CWD
