@@ -32,7 +32,7 @@ use Krazy::Config;
 use Krazy::Utils;
 
 my ($Prog)    = "copyright";
-my ($Version) = "1.83";
+my ($Version) = "1.84";
 
 &parseArgs();
 
@@ -253,6 +253,7 @@ sub isBusinessEntity()
   return 1 if ($line =~ m/Canonical/i);
   return 1 if ($line =~ m/Fastmail Pty/i);
   return 1 if ($line =~ m/Hiram Clawson/i);
+  return 1 if ($line =~ m/g10 Code GmbH/i);
 
   return 0;
 }
