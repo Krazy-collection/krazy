@@ -77,7 +77,7 @@ my ($lstr)    = "";
 my ($cname)   = "";
 my ($ctor)    = "";
 my ($line);
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $linecnt++;
   $line = $lines[$linecnt];
   if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+

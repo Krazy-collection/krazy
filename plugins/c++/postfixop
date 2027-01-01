@@ -64,7 +64,7 @@ my ($lstr)    = "";
 my ($line)    = "";
 my ($prevline);
 
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $prevline = $line;
   $line     = $lines[$linecnt++];
 

@@ -64,7 +64,7 @@ my ($lstr)    = "";
 my ($cname)   = "";
 my ($cref)    = "";
 my ($line);
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $line = $lines[$linecnt];
   if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+
     || $line =~ m+//.*[Kk]razy:skip+)
@@ -81,7 +81,7 @@ while ($linecnt < $#lines) {
 
     my $classlinecnt = $linecnt;
 
-    while ($linecnt < $#lines) {
+    while ($linecnt <= $#lines) {
 
       # search for a methods returning const references
       $linecnt++;

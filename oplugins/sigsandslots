@@ -64,7 +64,7 @@ my ($slot_cnt) = 0;
 my ($sig_str)  = "";
 my ($slot_str) = "";
 
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $line = $lines[$linecnt++];
   if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+
     || $line =~ m+//.*[Kk]razy:skip+)

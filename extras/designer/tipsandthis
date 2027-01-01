@@ -62,7 +62,7 @@ my ($class, $name);
 my ($linecnt) = 0;
 my ($slinecnt);
 my ($hasToolTip, $hasWhatsThis);
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $line = $lines[$linecnt++];
   if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+
     || $line =~ m+//.*[Kk]razy:skip+)
@@ -104,7 +104,7 @@ while ($linecnt < $#lines) {
     $class =~ s/\".*$//;
     $slinecnt = $linecnt;
 
-    while ($linecnt < $#lines) {
+    while ($linecnt <= $#lines) {
       $line = $lines[$linecnt++];
       last if ($line =~ m+</widget>+);
       $hasToolTip   = 1 if ($line =~ m/<\s*property\sname\s*=\s*\"toolTip\"/);

@@ -1078,7 +1078,7 @@ my %icon_map = map {($_) => 1} qw {
 };
 
 my ($line, $pline);
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $line = $lines[$linecnt++];
   if ($filetype eq "c++" || $filetype eq "qml") {
 

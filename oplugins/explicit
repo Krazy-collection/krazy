@@ -75,7 +75,7 @@ my ($ctor)    = "";
 my ($line)    = "";
 
 my ($lastl) = $line;    #previous line seen
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $lastl = $line;
   $line  = $lines[$linecnt++];
   if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+
@@ -97,7 +97,7 @@ while ($linecnt < $#lines) {
     $stuff{$CNAME}{'excluded'} = 1 if ($line =~ m+//.*[Kk]razy:exclude=.*$Prog+);
 
     print " Searching for public: section\n" if ($debug);
-    while ($linecnt < $#lines && $#classes >= 0) {
+    while ($linecnt <= $#lines && $#classes >= 0) {
       $lastl = $line;
       $line  = $lines[$linecnt++];
       $line =~ s+//.*++;    #strip trailing C++ comment
@@ -112,7 +112,7 @@ while ($linecnt < $#lines) {
         # we are in the public declarations
         print "  Searching for constructors\n" if ($debug);
 
-        while ($linecnt < $#lines) {
+        while ($linecnt <= $#lines) {
           $lastl = $line;
           $line  = $lines[$linecnt++];
           &Section($line);

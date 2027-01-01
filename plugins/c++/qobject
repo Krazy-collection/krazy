@@ -68,7 +68,7 @@ my ($lstr) = "";
 
 # TODO: line numbering maybe incorrect if a macro is missing inside nested classes (rare case)
 my ($lastl) = "";    #lastline
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $lastl = $line;
   $line  = $lines[$linecnt++];
   if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+

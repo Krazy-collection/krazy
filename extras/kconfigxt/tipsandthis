@@ -97,7 +97,7 @@ foreach my ($line) (@lines) {
     $type =~ s/^.*type=\"//;
     $type =~ s/\".*$//;
 
-    while ($linecnt < $#lines) {
+    while ($linecnt <= $#lines) {
       $line         = $lines[$linecnt++];
       $hasToolTip   = 1 if ($line =~ m/<\s*tooltip\s*>\s*\w+/);
       $hasWhatsThis = 1 if ($line =~ m/<\s*whatsthis\s*>\s*\w+/);

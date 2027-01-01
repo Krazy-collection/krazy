@@ -64,7 +64,7 @@ my ($linecnt) = 0;
 my ($lstr)    = "";
 
 my ($line);
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $line = $lines[$linecnt++];
   if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+
     || $line =~ m+//.*[Kk]razy:skip+)

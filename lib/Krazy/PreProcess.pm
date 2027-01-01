@@ -47,7 +47,7 @@ sub RemoveIfZeroBlockC
   my (@data_lines) = @_;
   my ($i)          = 0;
   my ($inblock)    = 0;
-  while ($i < $#data_lines) {
+  while ($i <= $#data_lines) {
     if ($inblock == 1) {
       if ($data_lines[$i] =~ m/^\s*#\s*endif\b/) {
         $inblock = 0;
@@ -76,7 +76,7 @@ sub RemoveCondBlockC
 
   my ($i)       = 0;
   my ($inblock) = 0;
-  while ($i < $#data_lines) {
+  while ($i <= $#data_lines) {
     if ($inblock == 1) {
       if ($data_lines[$i] =~ m+//.*[Kk]razy:endcond=.*$checker+) {
         $inblock = 0;

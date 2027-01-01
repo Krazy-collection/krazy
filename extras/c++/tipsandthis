@@ -84,7 +84,7 @@ my ($type, $name,  $key);
 my ($linecnt) = 0;
 my ($slinecnt);
 my ($hasToolTip, $hasWhatsThis, $hasStatusTip, $hasHelpText, $isSep);
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $lline = $line;
   $line  = $lines[$linecnt++];
   if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+
@@ -144,7 +144,7 @@ foreach my $w (keys %Widgets) {
   next if ($Widgets{$w}{'type'} =~ m/KAction/);
 
   $linecnt = $Widgets{$w}{'linecnt'};
-  while ($linecnt < $#lines) {
+  while ($linecnt <= $#lines) {
     $line = $lines[$linecnt++];
     next if ($line =~ m+//.*[Kk]razy:exclude=.*$Prog+);
     $line =~ s+//.*++;          #skip C++ comments
@@ -185,7 +185,7 @@ foreach my $w (keys %Widgets) {
 
   $linecnt = $Widgets{$w}{'linecnt'};
 
-  while ($linecnt < $#lines) {
+  while ($linecnt <= $#lines) {
     $line = $lines[$linecnt++];
     $line =~ s/\[\w+]/ARRAY/;
 
@@ -234,7 +234,7 @@ foreach my $w (keys %Widgets) {
 
   $linecnt = $Widgets{$w}{'linecnt'};
 
-  while ($linecnt < $#lines) {
+  while ($linecnt <= $#lines) {
     $line = $lines[$linecnt++];
     $line =~ s/\[\w+]/ARRAY/;
 

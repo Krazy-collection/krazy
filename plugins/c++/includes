@@ -89,7 +89,7 @@ my ($guard)  = "";    #include guard
 my ($sguard) = "";    #raw include guard
 
 &initIssues();
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $line = $lines[$linecnt++];
   if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+
     || $line =~ m+//.*[Kk]razy:skip+)

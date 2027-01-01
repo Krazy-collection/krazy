@@ -66,7 +66,7 @@ my ($http_cnt) = 0;
 my ($http_str) = "";
 
 my ($line);
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $line = $lines[$linecnt++];
   if ($filetype eq "c++") {
     if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+

@@ -67,7 +67,7 @@ my ($inlm)    = "";
 my ($line);
 my ($lastl) = "";      #last line
 
-while ($linecnt < $#lines) {
+while ($linecnt <= $#lines) {
   $lastl = $line;
   $line  = $lines[$linecnt++];
   if ( $line =~ m+//.*[Kk]razy:excludeall=.*$Prog+
@@ -89,7 +89,7 @@ while ($linecnt < $#lines) {
     $stuff{$CNAME}{'inlineList'} = "";           #list of lines with inlines
 
     print "CLASS: $CNAME\n" if ($debug);
-    while ($linecnt < $#lines) {
+    while ($linecnt <= $#lines) {
 
       # search for a inline methods
       &Section($line);
