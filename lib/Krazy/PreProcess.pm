@@ -43,20 +43,34 @@ sub RemoveCommentsC
 # Replace #if 0 blocks with whitespace in C/C++ source.
 sub RemoveIfZeroBlockC
 {
-
-  my (@data_lines) = @_;
-  my ($i)          = 0;
-  my ($inblock)    = 0;
+  my (@data_lines)  = @_;
+  my ($i)           = 0;
+  my ($inzblock)    = 0;
+  my ($innonzblock) = 0;
   while ($i <= $#data_lines) {
-    if ($inblock == 1) {
-      if ($data_lines[$i] =~ m/^\s*#\s*endif\b/) {
-        $inblock = 0;
+    if ($inzblock == 1 && $data_lines[$i] =~ m/^\s*#\s*endif\b/) {
+      #ending any type of if block
+      if ($innonzblock == 0) {
+        #ending an if0 block
+        $inzblock = 0;
+      } else {
+        #ending a non-if0 block
+        $innonzblock--;
       }
       $data_lines[$i++] = "\n";
       next;
     }
-    if ($data_lines[$i] =~ m/^\s*#\s*if\s+0\b/) {
-      $inblock = 1;
+    if ($innonzblock == 0 && $data_lines[$i] =~ m/^\s*#\s*if\s+0\b/) {
+      #start if0 block
+      $inzblock = 1;
+      $data_lines[$i++] = "\n";
+      next;
+    }
+    if ($data_lines[$i] =~ m/^\s*#\s*if/) {
+      #start non-if0 block
+      $innonzblock++;
+    }
+    if ($inzblock == 1) {
       $data_lines[$i++] = "\n";
       next;
     }
