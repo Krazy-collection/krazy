@@ -39,7 +39,7 @@ use Krazy::PreProcess;
 use Krazy::Utils;
 
 my ($Prog)    = "spelling";
-my ($Version) = "1.937";
+my ($Version) = "1.940";
 
 &parseArgs();
 
@@ -151,11 +151,8 @@ sub check_file
       s/\b$word\b/$correction/g;
 
       $cnt++;
-      if ($cnt == 1) {
-        $lstr = "line\#" . $linecnt . "[$word]";
-      } else {
-        $lstr = $lstr . "," . $linecnt . "[$word]";
-      }
+      $lstr = "\"$word\" => \"$correction\" " . "line\#" . $linecnt;
+      print "$lstr ($cnt)\n" if (!&quietArg());
       info "$filename ($linecnt): $word => $correction\n";
 
     }
@@ -182,11 +179,8 @@ sub check_file
         )
       {
         $cnt++;
-        if ($cnt == 1) {
-          $lstr = "line\#" . $linecnt . "[$lastw $word]";
-        } else {
-          $lstr = $lstr . "," . $linecnt . "[$lastw $word]";
-        }
+        $lstr = "\"$lastw $word\" => \"$lastw\" " . "line\#" . $linecnt;
+        print "$lstr ($cnt)\n" if (!&quietArg());
         info "$filename ($linecnt): $lastw $word => $lastw\n";
       }
       $lastlastw = $lastw;
@@ -198,7 +192,7 @@ sub check_file
     print "okay\n" if (!&quietArg());
     return 0;
   } else {
-    print "$lstr ($cnt)\n" if (!&quietArg());
+    #print "$lstr ($cnt)\n" if (!&quietArg());
     return $cnt;
   }
 }
